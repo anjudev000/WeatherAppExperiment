@@ -9,23 +9,24 @@ async function getWeatherData(city) {
 
   try {
     const response = await fetch(apiUrl);
+    console.log("this is the response received from open weather map",response);
     if (!response.ok) throw new Error(response.status);
     const data = await response.json();
     displayWeather(data);
   } catch (error) {
     if (error.message === "404") {
-      weatherInfoDiv.innerHTML = "<p class='error-message'>City not found 😔</p>";
+      weatherInfoDiv.innerHTML = "<p class='error-message'>City not found </p>";
     } else if (error.message === "401") {
-      weatherInfoDiv.innerHTML = "<p class='error-message'>Invalid API key 🔑</p>";
+      weatherInfoDiv.innerHTML = "<p class='error-message'>Invalid API key </p>";
     } else {
-      weatherInfoDiv.innerHTML = "<p class='error-message'>Error fetching data ⚠️</p>";
+      weatherInfoDiv.innerHTML = "<p class='error-message'>Error fetching data</p>";
     }
   }
 }
 function displayWeather(data) {
   weatherInfoDiv.innerHTML = `
     <h2>${data.name}, ${data.sys.country}</h2>
-    <p class="temp">${data.main.temp}°C</p>
+    <p class="temp">${data.main.temp}°C</p> 
     <p>${data.weather[0].description}</p>
     <p>Humidity: ${data.main.humidity}%</p>
     <p>Wind: ${data.wind.speed} m/s</p>
@@ -45,6 +46,3 @@ cityInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") getWeatherBtn.click();
 });
 
-window.onload = () => {
-  weatherInfoDiv.innerHTML = '<p>Enter a city and click "Get Weather".</p>';
-};
